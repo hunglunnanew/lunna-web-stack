@@ -1,0 +1,16 @@
+name: Validate skill
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate required files
+        run: |
+          test -f skills/lunna-web-stack/SKILL.md
+          grep -q '^name: lunna-web-stack$' skills/lunna-web-stack/SKILL.md
+          grep -q '^description:' skills/lunna-web-stack/SKILL.md
+          test -f skills/lunna-web-stack/references/architecture.md
+          test -f skills/lunna-web-stack/references/acceptance.md
