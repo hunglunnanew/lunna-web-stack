@@ -93,20 +93,57 @@ The skill provides a decision matrix, not a fixed stack.
 
 Service selection depends on actual requirements, verified eligibility, measurements and authorization. See the full [architecture decision matrix](skills/lunna-web-stack/references/architecture.md).
 
-## Engineering workflow
+### Supported and optional platforms
+
+The following ecosystem is considered according to the architecture decision matrix; it is not an automatic install list.
+
+| | | |
+| :---: | :---: | :---: |
+| ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white) | ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white) | ![Render](https://img.shields.io/badge/Render-121212?style=for-the-badge&logo=render&logoColor=white) |
+| ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white) | ![Upstash](https://img.shields.io/badge/Upstash-00C98D?style=for-the-badge&logo=upstash&logoColor=white) | ![D1](https://img.shields.io/badge/D1-F38020?style=for-the-badge&logo=cloudflare&logoColor=white) |
+| ![R2](https://img.shields.io/badge/R2-F38020?style=for-the-badge&logo=cloudflare&logoColor=white) | ![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white) | ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white) |
+| ![Netlify](https://img.shields.io/badge/Netlify-00AD9F?style=for-the-badge&logo=netlify&logoColor=white) | ![Sentry](https://img.shields.io/badge/Sentry-362D59?style=for-the-badge&logo=sentry&logoColor=white) | ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=white) |
+| ![Resend](https://img.shields.io/badge/Resend-111111?style=for-the-badge&logo=resend&logoColor=white) | ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white) | ![UptimeRobot](https://img.shields.io/badge/UptimeRobot-3BD671?style=for-the-badge&logo=uptimerobot&logoColor=white) |
+
+- **Core candidates:** Cloudflare, Vercel, Render, Supabase, Upstash, D1, R2, Cloudinary and GitHub.
+- **Conditional integrations:** Netlify (when justified), Sentry, Firebase Cloud Messaging, Resend and Grafana.
+- **Additional candidates to evaluate:** UptimeRobot for uptime checks; Cloudflare KV, Durable Objects, Queues, QStash, PostgreSQL full-text search and pgvector for workload-specific needs; AI services through suitable server-side adapters.
+
+Availability, free-tier limits, integration status and account permissions must be verified for the actual project. Firebase is represented here primarily by FCM; optional candidates such as pgvector and UptimeRobot are not preconfigured integrations.
+
+## AI engineering workflow — 10 engines
+
+When the skill is activated, the agent follows ten logical phases, adapting them to the actual project.
 
 ```mermaid
 flowchart TD
-    A[Inspect repository] --> B[Measure baseline]
-    B --> C[Choose minimal architecture]
-    C --> D[Implement reversible changes]
-    D --> E[Build, test and measure]
-    E --> F{Authorized preview available?}
-    F -->|Yes| G[Deploy and verify preview]
-    F -->|No| H[Document manual steps]
-    G --> I[Report evidence and rollback plan]
-    H --> I
+    A["1. Discovery Engine"]
+    B["2. Architecture Engine"]
+    C["3. Free-tier Analyzer"]
+    D["4. Setup Engine"]
+    E["5. Implementation Engine"]
+    F["6. Performance Engine"]
+    G["7. Security Engine"]
+    H["8. Testing Engine"]
+    I["9. Deployment Engine"]
+    J["10. Reporting Engine"]
+    A --> B --> C --> D --> E --> F --> G --> H --> I --> J
 ```
+
+| Engine | Responsibility |
+| --- | --- |
+| **Discovery Engine** | Inspect source code, framework, dependencies and configuration. |
+| **Architecture Engine** | Select the simplest suitable architecture and services. |
+| **Free-tier Analyzer** | Verify quotas, eligibility, terms and potential costs. |
+| **Setup Engine** | Configure the environment, SDKs, CLI, database and APIs. |
+| **Implementation Engine** | Implement changes, integrate services and preserve existing features. |
+| **Performance Engine** | Optimize frontend, backend, cache and database; measure baseline and final results. |
+| **Security Engine** | Review authentication, authorization, secrets and security controls. |
+| **Testing Engine** | Run automated tests and performance checks; record evidence. |
+| **Deployment Engine** | Deploy an authorized preview, verify it and prepare rollback; otherwise document blockers. |
+| **Reporting Engine** | Produce reports, setup instructions and remaining actions. |
+
+> The engine names describe phases of the Agent Skill workflow, not ten standalone executable services. The agent may iterate between phases and must stop or report blockers when authorization or tools are missing.
 
 ### Expected project handoff
 

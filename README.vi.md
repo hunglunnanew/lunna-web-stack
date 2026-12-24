@@ -85,12 +85,57 @@ Xem [hướng dẫn cài đặt đầy đủ](skills/lunna-web-stack/INSTALL.md)
 
 Xem [ma trận kiến trúc](skills/lunna-web-stack/references/architecture.md) để biết tiêu chí chọn từng nền tảng.
 
-## Quy trình
+### Các nền tảng Skill hỗ trợ lựa chọn
 
-```text
-Khảo sát → Đo baseline → Chọn kiến trúc → Triển khai cục bộ
-                    → Kiểm thử → Preview được cấp quyền → Báo cáo
+Các dịch vụ dưới đây là hệ sinh thái để agent xem xét theo nhu cầu; không phải danh sách bắt buộc cài đặt đồng thời.
+
+| | | |
+| :---: | :---: | :---: |
+| ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white) | ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white) | ![Render](https://img.shields.io/badge/Render-121212?style=for-the-badge&logo=render&logoColor=white) |
+| ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white) | ![Upstash](https://img.shields.io/badge/Upstash-00C98D?style=for-the-badge&logo=upstash&logoColor=white) | ![D1](https://img.shields.io/badge/D1-F38020?style=for-the-badge&logo=cloudflare&logoColor=white) |
+| ![R2](https://img.shields.io/badge/R2-F38020?style=for-the-badge&logo=cloudflare&logoColor=white) | ![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white) | ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white) |
+| ![Netlify](https://img.shields.io/badge/Netlify-00AD9F?style=for-the-badge&logo=netlify&logoColor=white) | ![Sentry](https://img.shields.io/badge/Sentry-362D59?style=for-the-badge&logo=sentry&logoColor=white) | ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=white) |
+| ![Resend](https://img.shields.io/badge/Resend-111111?style=for-the-badge&logo=resend&logoColor=white) | ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white) | ![UptimeRobot](https://img.shields.io/badge/UptimeRobot-3BD671?style=for-the-badge&logo=uptimerobot&logoColor=white) |
+
+- **Nền tảng chính:** Cloudflare, Vercel, Render, Supabase, Upstash, D1, R2, Cloudinary và GitHub.
+- **Tích hợp có điều kiện:** Netlify (khi có lý do phù hợp), Sentry, Firebase Cloud Messaging, Resend và Grafana.
+- **Lựa chọn bổ sung để đánh giá:** UptimeRobot để theo dõi uptime; Cloudflare KV, Durable Objects, Queues, QStash, PostgreSQL Full-text Search, pgvector theo nhu cầu thực tế; các dịch vụ AI qua adapter server-side phù hợp.
+
+Agent cần xác minh tính khả dụng, giới hạn miễn phí, trạng thái tích hợp và quyền truy cập trước khi sử dụng. Firebase ở đây chủ yếu là FCM; các lựa chọn bổ sung như pgvector và UptimeRobot không phải tích hợp đã được cấu hình sẵn.
+
+## Quy trình AI tự thực hiện khi kích hoạt Skill — 10 Engine
+
+Khi kích hoạt skill, agent thực hiện 10 giai đoạn logic và điều chỉnh theo yêu cầu thực tế của dự án.
+
+```mermaid
+flowchart TD
+    A["1. Discovery Engine"]
+    B["2. Architecture Engine"]
+    C["3. Free-tier Analyzer"]
+    D["4. Setup Engine"]
+    E["5. Implementation Engine"]
+    F["6. Performance Engine"]
+    G["7. Security Engine"]
+    H["8. Testing Engine"]
+    I["9. Deployment Engine"]
+    J["10. Reporting Engine"]
+    A --> B --> C --> D --> E --> F --> G --> H --> I --> J
 ```
+
+| Engine | Nhiệm vụ |
+| --- | --- |
+| **Discovery Engine** | Đọc mã nguồn, framework, dependencies và cấu hình hiện tại. |
+| **Architecture Engine** | Tự quyết định kiến trúc và lựa chọn dịch vụ phù hợp. |
+| **Free-tier Analyzer** | Kiểm tra hạn mức, điều khoản, điều kiện sử dụng và nguy cơ phát sinh phí. |
+| **Setup Engine** | Cấu hình môi trường, SDK, CLI, database và API. |
+| **Implementation Engine** | Viết code, tích hợp dịch vụ và giữ nguyên chức năng cũ. |
+| **Performance Engine** | Tối ưu frontend, backend, cache và database; đo trước và sau. |
+| **Security Engine** | Kiểm tra xác thực, phân quyền, secrets và bảo mật. |
+| **Testing Engine** | Chạy kiểm thử tự động và đo hiệu năng; ghi nhận kết quả. |
+| **Deployment Engine** | Triển khai preview đã được cấp quyền, xác minh và chuẩn bị rollback; nếu chưa có quyền, ghi rõ trở ngại. |
+| **Reporting Engine** | Xuất báo cáo, hướng dẫn và các bước còn thiếu. |
+
+> Các Engine là tên các giai đoạn trong quy trình của Agent Skill, không phải 10 công cụ độc lập đã cài đặt. Agent có thể lặp lại các bước khi cần và phải ghi rõ trở ngại nếu thiếu công cụ hoặc quyền truy cập.
 
 | File đầu ra được yêu cầu | Nội dung |
 | --- | --- |
